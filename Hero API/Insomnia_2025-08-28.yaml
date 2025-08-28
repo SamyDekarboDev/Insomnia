@@ -1,0 +1,647 @@
+type: collection.insomnia.rest/5.0
+name: Hero API
+meta:
+  id: wrk_bb715093ea5f4662a2a4d5e800507aa5
+  created: 1724059502563
+  modified: 1724059502563
+  description: ""
+collection:
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Request basic Pattern
+    meta:
+      id: req_60eb40e28fbc4bfeb9aebae8fbf2866e
+      created: 1724084431777
+      modified: 1748938210075
+      isPrivate: false
+      description: ""
+      sortKey: -1724084431777
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tglobal_search(category: jobs) {\n\t... on
+        FieldService_Job{\n\t\taddress{\n\t\t\tcity\n\t\t}\n\t}\t\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Project data requesr
+    meta:
+      id: req_d57ef29ad86f41e2995e98c71a318dd8
+      created: 1724845606357
+      modified: 1733391924994
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004705.5
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(last: 30) {\n\t\t... on ProjectMatch
+        {\n\t\t\tproject_nr\n\t\t\tproject_id\n\t\t\tproject_title\n\t\t\tproject_type\n\t\t\n\t\t\tstatistic_summary{\n\t\t\t\tvolume\n\t\t\t}\n\t\t\t\n\t\t\n\t\t\t\n\t\t\tfile_uploads{\n\t\t\t\turl\n\t\t\t\turl_download\n\t\t\t\ttype\n\t\t\t\tcategory\n\t\t\t\tfilename\n\t\t\t}\n\t\t\t\n\t\t\tproject{\n\t\t\t\tid\n\t\t\t\tcreated\n\t\t\t\tmodified\n\n\t\t\t\tcustomer{\n\t\t\t\t\tnr\n\t\t\t\t\tid\n\t\t\t\t\tfull_name\n\t\t\t\t}\n\t\t\t\t\n\t\t\t\taddress{\n\t\t\t\t\tfull_address\n\t\t\t\t\tlatitude\n\t\t\t\t\tlongitude\n\t\t\t\t\tmaps_link\n\t\t\t\t\tmodified\n\t\t\t\t\tid\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Request General Search
+    meta:
+      id: req_1666c13b561345c18bc395b5facf5da8
+      created: 1725535557630
+      modified: 1733391903306
+      isPrivate: false
+      description: ""
+      sortKey: -1724078218241.25
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tglobal_search(category: jobs) {\n\t... on
+        FieldService_Job{\n\t\taddress{\n\t\t\tcity\n\t\t}\n\t}\t\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Single Project Finder
+    meta:
+      id: req_9fc4e30fd99f4d749056fa72bcbeeab0
+      created: 1726119476405
+      modified: 1748607552543
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004655.5
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(search: \"WÄP-1377\") {\n\t\t... on
+        ProjectMatch
+        {\n\t\t\t\n\t\t\t\n\t\t\tcurrent_project_match_status_id\n\t\t\tcreated\n\t\t\taddress{\n\t\t\t\tfull_address\n\t\t\t}\n\t\t\tproject{\n\t\t\t\tcurrent_project_status{\n\t\t\t\t\tmaturity_date\n\t\t\t\t\tid\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t}\n\t\t\t}\n\t\t\t\n\t\t\tpartner{\n\t\t\t\tfull_name\n\t\t\t}\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: General Search
+    meta:
+      id: req_5d3f3a8964bd463bba80991f3f06f44e
+      created: 1726142571498
+      modified: 1730382695854
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004605.5
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tglobal_search(category: partners){\n\t\t... on
+        Partner{\n\t\t\tstatus\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Monteuer Project Overview
+    meta:
+      id: req_8ac7e575140e4bfa8bebfc17075b8b96
+      created: 1730374974154
+      modified: 1733391878803
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004630.5
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(last: 300 offset: 100) {\t\n\t\t... on
+        ProjectMatch
+        {\n\t\t\t\n\t\t\tcurrent_project_match_status{\n\t\t\t\tname\n\t\t\t}\n\t\t\t\n\t\t\tproject_match_assignments{\n\t\t\t\tuser{\n\t\t\t\t\temail\n\t\t\t\t}\n\t\t\t}\n\t\t\t\n\t\t\tproject_nr\n\t\t\taddress{\n\t\t\t\tfull_address\n\t\t\t}\n\t\t}\n\t}\n}"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Project Status and Project Number
+    meta:
+      id: req_0b54d1aa342b4024b12f1d401270d220
+      created: 1730797094551
+      modified: 1730809638946
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004618
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(last: 4) {\t\n\t\t... on ProjectMatch
+        {\n\t\t\t\n\t\t\tcurrent_project_match_status{\n\t\t\t\tname\n\t\t\t}\n\t\t\t\n\t\t\tproject_match_assignments{\n\t\t\t\tuser{\n\t\t\t\t\temail\n\t\t\t\t}\n\t\t\t}\n\t\t\t\n\t\t\tproject_nr\n\t\t\taddress{\n\t\t\t\tfull_address\n\t\t\t}\n\t\t}\n\t}\n}"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: last Project Finder
+    meta:
+      id: req_7ee9de0a53db44e8a7195c06bdebc39f
+      created: 1730817760988
+      modified: 1730817791200
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004643
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(last: 1) {\n\t\t... on ProjectMatch
+        {\n\t\t\t\n\t\t\tproject_nr\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Create_Project
+    meta:
+      id: req_4769625e317f4910bcb6dd51d2c5b779
+      created: 1741776410024
+      modified: 1748952876428
+      isPrivate: false
+      description: ""
+      sortKey: -1724081325009.125
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"mutation {\n\tcreate_project_match(project_match:\n\t)
+        \n}\n\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: GetFolderId
+    meta:
+      id: req_77575194f82c40f5a9f5a9ef5f19d9e1
+      created: 1741780261657
+      modified: 1741785821116
+      isPrivate: false
+      description: ""
+      sortKey: -1724082878393.0625
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"query\n{\n\tfile_upload_folders(offset: 0){\n\t... on
+        FileUploadFolder\n\t\t\t\t {\n\t\t\t\t\t name\n\t\t\t\t\t
+        id\n\t\t\t\t\t}\t\t \n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_project_Match_Id
+    meta:
+      id: req_d7c160b13541454e8bb9781dc6fc3273
+      created: 1741781160563
+      modified: 1751538791025
+      isPrivate: false
+      description: ""
+      sortKey: -1724079771625.1875
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(search: \"WÄP-99\", first: 5) {\n\t\t...
+        on ProjectMatch
+        {\n\t\t\tproject_nr\n\t\t\tname\n\t\t\tid\n\t\t\taddress{\n\t\t\t\tfull_address\n\t\t\t\t\n\t\t\t}\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: GetProjectLink
+    meta:
+      id: req_bf83518afda3434792be11d02844f2c5
+      created: 1741784624084
+      modified: 1741853966723
+      isPrivate: false
+      description: ""
+      sortKey: -1724082101701.0938
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(search: \"WÄP-1377\") {\n\t\t... on
+        ProjectMatch
+        {\n\t\t\tavailable_actions{\n\t\t\t\tdata_url\t\n\t\t\t\tdata_event\n\t\t\t\tdata_action\n\t\t\t\tdata_event_params\n\t\t\t\tkey\n\t\t\t\ticon\n\t\t\t\ttitle\n\t\t\t\tcolor\n\t\t\t\tevent_tracking\n\t\t\t}\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: Create new project
+    meta:
+      id: req_8587449426d745b58b6f22c266cf0f19
+      created: 1748607617187
+      modified: 1748608092034
+      isPrivate: false
+      description: ""
+      sortKey: -1724072004636.75
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"mutation CreateProject {\n  create_pr(input: {\n    PRJ:
+        \"Projektname\",\n    customer: {\n      email:
+        \"max.mustermann@example.org\",\n      title:
+        \"Herr\",\n      first_name: \"Max\",\n      last_name:
+        \"Mustermann\",\n      company_name: \"Meine
+        Firma\"\n    },\n    address: {\n      street: \"Schwarzer Bär
+        2\",\n      city: \"Hannover\",\n      zipcode:
+        \"30449\",\n      country_code: \"DE\"\n    },\n    projectaddress:
+        {\n      street: \"Schwarzer Bär 5\",\n      city:
+        \"Hannover\",\n      zipcode: \"30449\",\n      country_code:
+        \"DE\"\n    },\n    project_match: {\n      comment: \"Dieser Kommentar
+        erscheint im Logbuch zu dem Projekt.\",\n      partner_notes:
+        \"Optionale Hinweise für das Notizfeld.\",\n      partner_source: \"Mein
+        Kontaktformular\"\n    }\n  }) {\n    id\n    PRJ\n    customer
+        {\n      email\n      first_name\n      last_name\n    }\n    address
+        {\n      street\n      city\n      zipcode\n    }\n  }\n}","operationName":"CreateProject"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_first_1000_Contacts
+    meta:
+      id: req_5798ad61c3e140f29e2de583c319e3bb
+      created: 1748937876740
+      modified: 1748940127923
+      isPrivate: false
+      description: ""
+      sortKey: -1724080548317.1562
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"query {\n\tcontacts(offset: 0, first: 1000, show_deleted:
+        false){\n\t\tfull_name\n\t\tcontacts{\n\t\t\tfull_name\n\t\t\temail\n\t\t}\n\t\t\n\t}\n}\n\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_existing_adress
+    meta:
+      id: req_923dffcf396441f3ba6df4b42da0b02b
+      created: 1748940247547
+      modified: 1748941622380
+      isPrivate: false
+      description: ""
+      sortKey: -1724080159971.1719
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"query{\n\tcontacts(search: \"404\",first:
+        1000){\n\t\taddress{\n\t\t\tzipcode\n\t\t\tcity\n\t\t\tcountry{\n\t\t\t\tname\n\t\t\t}\n\t\t\tline_1\n\t\t\tline_2\n\t\t\t\n\t\t\t\n\t\t}\n\t}\n\t\n}\n\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_specific_search_adress
+    meta:
+      id: req_c9c012a72f7a4d488741c9db8080a27d
+      created: 1748945259570
+      modified: 1748945396990
+      isPrivate: false
+      description: ""
+      sortKey: -1724080354144.164
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"query {\n\tg\n}\n\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_specific_project_adress
+    meta:
+      id: req_1a3ec071d8524f77a4d3a68d52a63e18
+      created: 1748945457025
+      modified: 1748945543290
+      isPrivate: false
+      description: ""
+      sortKey: -1724081713355.1094
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\tproject_matches(search: \"WÄP-1377\") {\n\t\t... on
+        ProjectMatch
+        {\n\t\taddress{\n\t\t\tfull_address\n\t\t}\n\t\t\t\n\t\t}\n\t}\n}\n"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_specific_project_status
+    meta:
+      id: req_b3d686cb30f54a648a805f6212d3c68a
+      created: 1748951319886
+      modified: 1749542271106
+      isPrivate: false
+      description: ""
+      sortKey: -1724078994933.2188
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n  project_matches(search: \"2000\", first: 10) {\n    ... on
+        ProjectMatch {\n      project_nr\n      current_project_match_status
+        {\n        name\n        short_name\n      }\n    }\n  }\n}"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://login.hero-software.de/api/external/v7/graphql
+    name: get_for_specific_project_Montage_time
+    meta:
+      id: req_ad59921db2444600bee61689735db936
+      created: 1749542349219
+      modified: 1749715873053
+      isPrivate: false
+      description: ""
+      sortKey: -1724079383279.2031
+    method: POST
+    body:
+      mimeType: application/graphql
+      text: '{"query":"{\n\ttracking_times(project_match_id: 1391){\n\t\t... on
+        Employees_TrackingTime{\n\t\t\ttracking_workday{\n\t\t\t\tworked_time\n\t\t\t}\n\t\t}\n\t\t\n\t}\n}"}'
+    headers:
+      - name: User-Agent
+        value: insomnia/9.3.3
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: ac_tWZXk3Rq6aL4CPRabdAXh6WTAlbTGRY5
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_67dd9fa70ea357760bce8c198f881505a9b067f7
+    created: 1724059502629
+    modified: 1756220264043
+  cookies:
+    - key: CLOUDWAFSESID
+      value: d263073c5ba91447ee
+      domain: login.hero-software.de
+      path: /
+      hostOnly: true
+      creation: 2024-08-19T09:36:58.265Z
+      lastAccessed: 2024-08-19T09:36:58.265Z
+      id: dffb3f21-4755-4147-b8bd-c6a229e7df36
+    - key: CLOUDWAFSESTIME
+      value: "1724060212972"
+      domain: login.hero-software.de
+      path: /
+      hostOnly: true
+      creation: 2024-08-19T09:36:58.267Z
+      lastAccessed: 2024-08-19T09:36:58.267Z
+      id: 22f1f278-251b-4193-8ca9-fa5a803e4b7d
+    - key: _LB
+      value: a304c8f1eb0a41c1
+      domain: login.hero-software.de
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+      creation: 2024-08-19T09:36:58.267Z
+      lastAccessed: 2025-08-26T14:57:44.043Z
+      id: 476ebf75-5e9c-434f-86c0-0afd6cf8a851
+    - key: hero_sid
+      value: uci9ncittj6sadtlu6t53hpb4h
+      domain: login.hero-software.de
+      path: /
+      httpOnly: true
+      hostOnly: true
+      creation: 2024-08-19T11:17:06.124Z
+      lastAccessed: 2024-08-19T11:17:06.124Z
+      id: 1312d26a-4a9b-4b2a-b6d6-7e27ba984611
+environments:
+  name: Base Environment
+  meta:
+    id: env_67dd9fa70ea357760bce8c198f881505a9b067f7
+    created: 1724059502621
+    modified: 1724059502621
+    isPrivate: false
